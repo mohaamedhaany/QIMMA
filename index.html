@@ -16,6 +16,7 @@ nav{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;justify-content:spac
 nav .logo{font-size:20px;letter-spacing:.5em;font-weight:500;font-family:'Inter',sans-serif;color:#fff}
 nav a{color:#fff;text-decoration:none;font-size:13px;margin-inline-start:28px;opacity:.8}
 #window{position:relative;height:100vh;min-height:620px;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#f4f1ec 0%,#e9e5de 60%,#dfdad1 100%)}
+#window .hint{display:none}
 #glShop{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 .shop-head{position:absolute;z-index:5;top:72px;left:0;right:0;text-align:center;pointer-events:none}
 .shop-head small{color:var(--gold);letter-spacing:.35em;font-size:12px}
@@ -192,6 +193,10 @@ nav .logo{color:var(--cream)!important;font-size:18px!important}nav a{color:var(
 .insidetext{position:absolute;z-index:2;inset-inline-start:6vw;top:50%;transform:translateY(-50%);max-width:34vw}
 .insidetext h2{margin-top:16px}.insidetext p{margin-top:20px;color:#b4cfbf;line-height:2}
 .sec.cats{padding-top:14vh}
+.sizechip{display:inline-block;margin-top:26px;border:1px solid #cfe3d4;color:#eaf5ee;padding:10px 22px;font-size:12.5px;letter-spacing:.18em;font-weight:500}
+.pimg.tall img{width:auto;height:88%;max-width:96%}
+.inner .stage.portrait{width:min(58vw,400px)}
+@media(max-width:800px){.inner .stage.portrait{width:min(70vw,330px)}.pimg.tall img{height:84%}.hero-text{top:9%}.sizechip{margin-top:14px;padding:8px 16px;font-size:11.5px}}
 @media(max-width:800px){.shop-head p{padding:0 24px;font-size:14px;line-height:1.8}.band{grid-template-columns:1fr}.insidetext{max-width:80vw;top:auto;bottom:8vh;transform:none}.inside::after{background:linear-gradient(0deg,#071f17f5 0%,#071f1799 50%,transparent 90%)}.sec h2,#details h2,#cta h2{font-size:42px}}
 </style>
 <style>#loading{position:fixed;inset:0;z-index:9999;background:#0b2a20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:#e8f3ec;font:600 22px/1 Georgia,serif;letter-spacing:.5em;transition:opacity .5s}#loading.done{opacity:0;pointer-events:none}#loading i{width:120px;height:2px;background:#ffffff22;position:relative;overflow:hidden}#loading i:after{content:"";position:absolute;inset:0;width:40%;background:#9fd0b4;animation:ld 1.1s infinite ease-in-out}@keyframes ld{from{transform:translateX(-100%)}to{transform:translateX(300%)}}</style></head>
@@ -212,14 +217,14 @@ nav .logo{color:var(--cream)!important;font-size:18px!important}nav a{color:var(
     <h2>تسوّق حسب <em>النوع</em></h2>
     <div class="tiles">
       <a class="tile live" href="#/bag/qimma-01"><b>01</b><h3>شنط سفر</h3><span>١ منتج</span></a>
-      <div class="tile"><b>02</b><h3>شنط ظهر</h3><span>قريبًا</span></div>
+      <a class="tile live" href="#/bag/qimma-02"><b>02</b><h3>شنط ظهر</h3><span>٢ منتج</span></a>
       <div class="tile"><b>03</b><h3>شنط كتف</h3><span>قريبًا</span></div>
       <div class="tile"><b>04</b><h3>كروس</h3><span>قريبًا</span></div>
     </div>
     <h2 class="sub">تسوّق حسب <em>الاستخدام</em></h2>
     <div class="tiles three">
       <div class="tile"><b>L</b><h3>لابتوب</h3><span>قريبًا</span></div>
-      <div class="tile"><b>S</b><h3>مدرسة وجامعة</h3><span>قريبًا</span></div>
+      <a class="tile live" href="#/bag/qimma-03"><b>S</b><h3>مدرسة وجامعة</h3><span>٢ منتج</span></a>
       <a class="tile live" href="#/bag/qimma-01"><b>M</b><h3>سفر وكل يوم</h3><span>١ منتج</span></a>
     </div>
   </section>
@@ -227,8 +232,8 @@ nav .logo{color:var(--cream)!important;font-size:18px!important}nav a{color:var(
     <h2>الأكثر <em>طلبًا</em></h2>
     <div class="cards">
       <a class="pcard" href="#/bag/qimma-01"><div class="pimg"><img src="img/bag2.webp" alt=""></div><h3>شنطة سفر جينز</h3><p>QIMMA 01</p><div class="price"><i>السعر يُعلن قريبًا</i></div></a>
-      <div class="pcard ph"><div class="pimg"><i>+</i></div><h3>قريبًا</h3><p>COMING SOON</p><div class="price"><i>يُعلن عنها قريبًا</i></div></div>
-      <div class="pcard ph"><div class="pimg"><i>+</i></div><h3>قريبًا</h3><p>COMING SOON</p><div class="price"><i>يُعلن عنها قريبًا</i></div></div>
+      <a class="pcard" href="#/bag/qimma-02"><div class="pimg tall"><img src="img/bag3.webp" alt=""></div><h3>شنطة ظهر رمادي</h3><p>CAT · QIMMA 02</p><div class="price"><i>السعر يُعلن قريبًا</i></div></a>
+      <a class="pcard" href="#/bag/qimma-03"><div class="pimg tall"><img src="img/bag4.webp" alt=""></div><h3>شنطة ظهر كحلي</h3><p>TALGO · QIMMA 03</p><div class="price"><i>السعر يُعلن قريبًا</i></div></a>
       <div class="pcard ph"><div class="pimg"><i>+</i></div><h3>قريبًا</h3><p>COMING SOON</p><div class="price"><i>يُعلن عنها قريبًا</i></div></div>
     </div>
   </section>
@@ -253,6 +258,7 @@ nav .logo{color:var(--cream)!important;font-size:18px!important}nav a{color:var(
     <small>QIMMA · قمة</small>
     <h1>شنطة سفر<br><em>بتتكلم عنك</em></h1>
     <p>اسحب الشنطة وسيبها، وشوف خامتها وهي بتتحرك قدامك. خامة جينز تقيلة، سوست مزدوجة، وتفاصيل متعملة تعيش.</p>
+    <span class="sizechip" id="sizeChip" style="display:none">حجم كبير</span>
   </div>
   <canvas id="gl"></canvas>
   <div id="dimH" class="dims"><span>الارتفاع: <b id="hTxt">-- سم</b></span></div>
@@ -263,7 +269,7 @@ nav .logo{color:var(--cream)!important;font-size:18px!important}nav a{color:var(
 
 <section id="zip">
   <div class="zip-pin">
-    <div class="layer inner"><div class="stage"><img id="zimg" src="img/bag2.webp" alt=""></div></div>
+    <div class="layer inner"><div class="stage" id="zstage"><img id="zimg" src="img/bag2.webp" alt=""></div></div>
     <div class="layer outer l"><div class="t"><h2>افتحها</h2><p class="serif">SCROLL TO UNZIP</p></div></div>
     <div class="layer outer r"><div class="t"><h2>وشوف جواها</h2><p class="serif">DOUBLE ZIP · DENIM CANVAS</p></div></div>
     <div id="zipTrack"><div id="zipTape"></div><div id="zipTeeth"></div>
@@ -273,9 +279,9 @@ nav .logo{color:var(--cream)!important;font-size:18px!important}nav a{color:var(
   </div>
 </section>
 
-<section class="inside"><div class="insideimg" style="background-image:url(img/life_open.webp)"></div><div class="insidetext"><small>INSIDE</small><h2>مساحة <em>تكفي سفرتك</em></h2><p>بطانة واسعة وجيب داخلي بسوستة. صورة توضيحية للشنطة وهي مفتوحة.</p></div></section>
+<section class="inside" id="insideSec"><div class="insideimg" style="background-image:url(img/life_open.webp)"></div><div class="insidetext"><small>INSIDE</small><h2>مساحة <em>تكفي سفرتك</em></h2><p>بطانة واسعة وجيب داخلي بسوستة. صورة توضيحية للشنطة وهي مفتوحة.</p></div></section>
 <section id="details">
-  <h2>مش مجرد شنطة. حاجة هتفضل معاك في كل سفرية.</h2>
+  <h2 id="detH">مش مجرد شنطة. حاجة هتفضل معاك في كل سفرية.</h2>
   <div class="grid">
     <div class="cell"><b>01</b><h3>سوستة مزدوجة</h3><p>سوستين على الجيب الأساسي، وجيوب جانبية بسوست معدنية تتفتح بسلاسة.</p></div>
     <div class="cell"><b>02</b><h3>خامة جينز كانفاس</h3><p>قماش سميك بلون أزرق جينز مع حواف كحلي، مقاوم للاستخدام اليومي.</p></div>
